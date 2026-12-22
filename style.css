@@ -1,0 +1,14 @@
+#reproductor {
+    display: flex;
+    flex-direction: column;
+    border-radius: 20px;
+    background-color: cornflowerblue;
+    padding: 10px;
+    width: fit-content;
+}
+
+#track {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}

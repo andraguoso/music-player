@@ -8,21 +8,34 @@
 
 <body>
     <h1>caprisao music player</h1>
-    <p>hit play for music to start!</p>
+    <p>browse my playlists and hit play for music to start!</p>
 
-    <div id="reproductor">
-        <img id="song-image">
-        <span id="track">
-            <span id="playlist-name"></span>
-            <span id="song-name"></span>
-            <span id="song-artist"></span>
-        </span>
-        <span id="controls">
-            <button id="back-button">back</button>
-            <button id="centre-button">play</button>
-            <button id="next-button">next</button>
-        </span>
+    <div id="display-row">
+        <div id="reproductor">
+            <img id="song-image">
+            <span id="track">
+                <span id="playlist-name">no playlist...</span>
+                <span id="song-name">no song...</span>
+                <span id="song-artist">no artist...</span>
+            </span>
+            <span id="controls">
+                <button id="back-button">back</button>
+                <button id="centre-button">play</button>
+                <button id="next-button">next</button>
+            </span>
+        </div>
+
+        <div id="catalogue">
+            <h2>catalogue</h2>
+            <span id="playlist-options"></span>
+        </div>
     </div>
+
+    <footer>
+        Online music player developed by
+        <a href="https://github.com/andraguoso">@andraguoso</a>
+        for Disposition Hack Club
+    </footer>
 
     <script src="script.js"></script>
 </body>

@@ -1,8 +1,18 @@
+#display-row {
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+}
+
+#playlist-name {
+    color: rgb(125, 128, 135);
+}
+
 #reproductor {
     display: flex;
     flex-direction: column;
     border-radius: 20px;
-    background-color: rgb(149, 182, 242);
+    background-color: rgb(181, 190, 209);
     padding: 10px;
     width: fit-content;
 }

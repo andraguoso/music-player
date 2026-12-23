@@ -3,29 +3,44 @@ const playlists = [
         name: "On Repeat",
         songs: [
             {
-                songName: "Es La Que Va",
-                songArtist: "Los Nota Lokos",
-                songAudio: "./assets/audio/eslaqueva.mp3"
-            }, {}, {}
+                title: "Melatonin",
+                artist: "Tinashe",
+                file: "./assets/audio/melatonin.mp3",
+                cover: ""
+            },
+
+            {
+                title: "Es La Que Va",
+                artist: "Los Nota Lokos",
+                file: "./assets/audio/eslaqueva.mp3",
+                cover: ""
+            },
+
+            {
+                title: "Shut Up and Drive",
+                artist: "Rihanna",
+                file: "./assets/audio/shutupanddrive.mp3",
+                cover: ""
+            }
         ],
     }, {}, {}
 ]
 
-var title = document.title
 
-var back = document.getElementById("back-button");
-var centre = document.getElementById("centre-button");
-var next = document.getElementById("next-button");
+const back = document.getElementById("back-button");
+const centre = document.getElementById("centre-button");
+const next = document.getElementById("next-button");
 
-var songName = document.getElementById("song-name");
-var songArtist = document.getElementById("song-artist");
+const songName = document.getElementById("song-name");
+const songArtist = document.getElementById("song-artist");
+const songImage = document.getElementById("song-image");
 
-var index = 0;
-var audioOn = false;
+let index = 0;
+let audioOn = false;
 let audio = null;
 
 if (audioOn) {
-    title.textContent = "listening";
+    document.title = "listening";
 }
 
 function playSong(song) {
@@ -39,32 +54,39 @@ function playSong(song) {
     audioOn = true;
 }
 
+function updateDisplay(index) {
+    songName.textContent = playlists[0].songs[index].title;
+    songArtist.textContent = playlists[0].songs[index].artist;
+}
+
 back.onclick = () => {
     index -= 1;
     if (index < 0) index = index + playlists[0].songs.length;
-    playSong(playlists[0].songs[index].songAudio);
+    playSong(playlists[0].songs[index].file);
 
-    songName.textContent = playlists[0].songs[index].songName;
-    songArtist.textContent = playlists[0].songs[index].songArtist;
+    updateDisplay(index);
 };
 
 next.onclick = () => {
     index += 1;
-    if (index > playlists[0].songs.length) index = index - playlists[0].songs.length - 1;
-    playSong(playlists[0].songs[index].songAudio);
+    if (index >= playlists[0].songs.length) index = index - playlists[0].songs.length;
+    playSong(playlists[0].songs[index].file);
 
-    songName.textContent = playlists[0].songs[index].songName;
-    songArtist.textContent = playlists[0].songs[index].songArtist;
+    updateDisplay(index);
 };
 
 centre.onclick = () => {
     if (audioOn) {
         audioOn = false; audio.pause();
+        centre.textContent = "play";
     }
     else {
         audioOn = true;
-        playSong(playlists[0].songs[index].songAudio);
-        songName.textContent = playlists[0].songs[index].songName;
-        songArtist.textContent = playlists[0].songs[index].songArtist;
+        centre.textContent = "pause";
+        if (audio === null) {
+            playSong(playlists[0].songs[index].file);
+            updateDisplay(index);
+        }
+        else audio.play();
     }
 };

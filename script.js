@@ -23,7 +23,31 @@ const playlists = [
                 cover: ""
             }
         ],
-    }, {}, {}
+    }, {
+        name: "Liked Songs",
+        songs: [
+            {
+                title: "Ni tu ni nadie",
+                artist: "Alaska y Dinarama",
+                file: "./assets/audio/nituninadie.mp3",
+                cover: ""
+            },
+
+            {
+                title: "Jude Law And A Semester Abroad",
+                artist: "Brand New",
+                file: "./assets/audio/judelawandasemesterabroad.mp3",
+                cover: ""
+            },
+
+            {
+                title: "Down Under",
+                artist: "Men at Work",
+                file: "./assets/audio/downunder.mp3",
+                cover: ""
+            }
+        ]
+    }, {}
 ]
 
 
@@ -31,17 +55,20 @@ const back = document.getElementById("back-button");
 const centre = document.getElementById("centre-button");
 const next = document.getElementById("next-button");
 
+const options = document.getElementById("playlist-options");
+
+const playlistName = document.getElementById("playlist-name");
+
 const songName = document.getElementById("song-name");
 const songArtist = document.getElementById("song-artist");
 const songImage = document.getElementById("song-image");
 
 let index = 0;
+let now = 0;
 let audioOn = false;
 let audio = null;
 
-if (audioOn) {
-    document.title = "listening";
-}
+
 
 function playSong(song) {
     if (audio) audio.pause();
@@ -55,22 +82,29 @@ function playSong(song) {
 }
 
 function updateDisplay(index) {
-    songName.textContent = playlists[0].songs[index].title;
-    songArtist.textContent = playlists[0].songs[index].artist;
+    if (audioOn) document.title = "listening";
+
+    playlistName.textContent = playlists[now].name;
+    songName.textContent = playlists[now].songs[index].title;
+    songArtist.textContent = playlists[now].songs[index].artist;
 }
 
 back.onclick = () => {
     index -= 1;
-    if (index < 0) index = index + playlists[0].songs.length;
-    playSong(playlists[0].songs[index].file);
+    if (index < 0) index = index + playlists[now].songs.length;
+    playSong(playlists[now].songs[index].file);
 
     updateDisplay(index);
 };
 
 next.onclick = () => {
     index += 1;
-    if (index >= playlists[0].songs.length) index = index - playlists[0].songs.length;
-    playSong(playlists[0].songs[index].file);
+    if (index >= playlists[now].songs.length) {
+        index = index - playlists[now].songs.length;
+        now += 1;
+        if (now >= playlists.length) now = playlists.length - now;
+    }
+    playSong(playlists[now].songs[index].file);
 
     updateDisplay(index);
 };
@@ -84,7 +118,7 @@ centre.onclick = () => {
         audioOn = true;
         centre.textContent = "pause";
         if (audio === null) {
-            playSong(playlists[0].songs[index].file);
+            playSong(playlists[now].songs[index].file);
             updateDisplay(index);
         }
         else audio.play();
